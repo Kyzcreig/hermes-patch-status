@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-patch-status"
+version = "0.1.0"
+description = "Inspect local Hermes-agent patches and their upstream PR state."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ace", email = "kyzcreig@gmail.com" }]
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+hermes-patch-status = "hermes_patch_status.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Kyzcreig/hermes-patch-status"
+Issues = "https://github.com/Kyzcreig/hermes-patch-status/issues"
+
+[tool.setuptools.packages.find]
+include = ["hermes_patch_status*"]
+exclude = ["tests*"]
